@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ const themes: Record<Project["theme"], { card: string; sub: string; tag: string;
 };
 
 /** A drawn browser window standing in for a screenshot. Replace with next/image when you have real shots. */
-function Mockup({ project }: { project: Project }) {
+export function Mockup({ project }: { project: Project }) {
   return (
     <div
       className="relative flex h-full min-h-64 items-end justify-center overflow-hidden rounded-2xl px-6 pt-10"
@@ -77,7 +78,11 @@ function Card({ project, index }: { project: Project; index: number }) {
             <span>{project.kind}</span>
           </div>
 
-          <h3 className="mt-8 text-5xl font-semibold tracking-tighter md:text-7xl">{project.title}</h3>
+          <h3 className="mt-8 text-5xl font-semibold tracking-tighter md:text-7xl">
+            <Link href={`/work/${project.slug}`} className="transition-opacity hover:opacity-70">
+              {project.title}
+            </Link>
+          </h3>
           <p className={cn("label mt-3", t.sub)}>{project.blurb}</p>
           <p className="mt-6 max-w-md text-lg leading-snug">{project.description}</p>
 
@@ -94,8 +99,8 @@ function Card({ project, index }: { project: Project; index: number }) {
               <span className="block font-display text-5xl leading-none">{project.stat.value}</span>
               <span className={cn("label mt-2 block max-w-40", t.sub)}>{project.stat.label}</span>
             </p>
-            <a
-              href={project.href}
+            <Link
+              href={`/work/${project.slug}`}
               className={cn(
                 "group flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold",
                 t.button,
@@ -103,7 +108,7 @@ function Card({ project, index }: { project: Project; index: number }) {
             >
               <TextRoll>View project</TextRoll>
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-            </a>
+            </Link>
           </div>
         </div>
 

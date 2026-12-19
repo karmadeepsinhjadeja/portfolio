@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Anton, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -32,7 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${anton.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}
     >
       <body>
-        <SmoothScroll />
+        {/* reads the pathname, so it must not block the shared page shell */}
+        <Suspense fallback={null}>
+          <SmoothScroll />
+        </Suspense>
         {children}
       </body>
     </html>

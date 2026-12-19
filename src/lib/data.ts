@@ -61,20 +61,30 @@ export const pillars = [
 ];
 
 export type Project = {
+  slug: string;
   title: string;
   kind: string;
   blurb: string;
   description: string;
   tags: string[];
   stat: { value: string; label: string };
-  href: string;
   theme: "light" | "dark" | "accent";
   tint: string;
+  // Case-study page content
+  year: string;
+  role: string;
+  duration: string;
+  liveUrl?: string;
+  challenge: string;
+  approach: { title: string; body: string }[];
+  results: { value: string; label: string }[];
+  takeaway: string;
 };
 
 // TODO: these are placeholder projects. Swap in your own work.
 export const projects: Project[] = [
   {
+    slug: "ledgerline",
     title: "Ledgerline",
     kind: "SaaS dashboard",
     blurb: "Analytics dashboard for a fintech startup",
@@ -82,11 +92,37 @@ export const projects: Project[] = [
       "A data-heavy dashboard rebuilt on the App Router with streaming server components, so the charts arrive before the user finishes blinking.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Charts"],
     stat: { value: "12", label: "screens, designed and built" },
-    href: "#",
     theme: "light",
     tint: "#2f7f78",
+    year: "2026",
+    role: "Frontend developer",
+    duration: "8 weeks",
+    challenge:
+      "The old dashboard loaded every chart on the client, so finance teams stared at spinners before they saw a single number. The brief was simple to say and hard to do: make the numbers show up first.",
+    approach: [
+      {
+        title: "Server first",
+        body: "Moved data fetching into server components and streamed each panel as it resolved, so the page is useful long before it is complete.",
+      },
+      {
+        title: "A real design system",
+        body: "Rebuilt the UI on typed, composable components with shared tokens, replacing four slightly different versions of the same table.",
+      },
+      {
+        title: "Charts that keep up",
+        body: "Virtualised long tables and memoised chart data so filtering a year of transactions stays smooth on an ordinary laptop.",
+      },
+    ],
+    results: [
+      { value: "12", label: "screens designed and built" },
+      { value: "3x", label: "faster first meaningful paint" },
+      { value: "1", label: "component library instead of four" },
+    ],
+    takeaway:
+      "Speed is a feature. Nobody thanked us for the architecture, but everybody noticed the dashboard stopped making them wait.",
   },
   {
+    slug: "northwind",
     title: "Northwind",
     kind: "E-commerce",
     blurb: "Headless storefront for a furniture brand",
@@ -94,11 +130,37 @@ export const projects: Project[] = [
       "A headless storefront with instant filtering, optimistic cart updates and product pages that sell the product properly.",
     tags: ["Next.js", "Headless CMS", "Motion", "Stripe"],
     stat: { value: "8", label: "templates, fully responsive" },
-    href: "#",
     theme: "dark",
     tint: "#e88a2e",
+    year: "2026",
+    role: "Design and development",
+    duration: "6 weeks",
+    challenge:
+      "A furniture brand with beautiful photography and a storefront that buried it. Filtering reloaded the page, the cart felt slow, and product pages read like spreadsheets.",
+    approach: [
+      {
+        title: "Instant filtering",
+        body: "Filters live in the URL and update the grid without a reload, so every filtered view is shareable and the back button behaves.",
+      },
+      {
+        title: "An optimistic cart",
+        body: "The cart updates the moment you tap, then reconciles with the server in the background. It feels immediate because it is.",
+      },
+      {
+        title: "Pages that sell",
+        body: "Large imagery, clear dimensions and a sticky buy panel, with motion used to guide the eye rather than decorate.",
+      },
+    ],
+    results: [
+      { value: "8", label: "responsive templates" },
+      { value: "0", label: "full page reloads while shopping" },
+      { value: "95+", label: "Lighthouse performance score" },
+    ],
+    takeaway:
+      "Good e-commerce gets out of the way. The best compliment was that nobody mentioned the website, only the sofas.",
   },
   {
+    slug: "pulse",
     title: "Pulse",
     kind: "Web app",
     blurb: "Realtime team chat and presence",
@@ -106,11 +168,37 @@ export const projects: Project[] = [
       "Realtime messaging with presence, typing indicators and offline support. Feels native, runs in a tab.",
     tags: ["React", "WebSockets", "Zustand", "PWA"],
     stat: { value: "60", label: "fps, even on a budget phone" },
-    href: "#",
     theme: "accent",
     tint: "#121110",
+    year: "2025",
+    role: "Frontend developer",
+    duration: "10 weeks",
+    challenge:
+      "Chat is easy until two people type at once on a bad connection. Pulse needed to feel as quick as a native app while living entirely in the browser.",
+    approach: [
+      {
+        title: "State that stays honest",
+        body: "A small, predictable store handles messages, presence and drafts, with optimistic sends that roll back cleanly when the network disagrees.",
+      },
+      {
+        title: "Built for bad wifi",
+        body: "Messages queue offline and sync on reconnect. The app installs as a PWA and opens instantly from the home screen.",
+      },
+      {
+        title: "Smooth by default",
+        body: "Virtualised message lists and careful rendering keep scrolling at sixty frames a second, even in a channel with years of history.",
+      },
+    ],
+    results: [
+      { value: "60", label: "fps on a budget phone" },
+      { value: "<100ms", label: "perceived send time" },
+      { value: "100%", label: "usable offline" },
+    ],
+    takeaway:
+      "Realtime is mostly about what happens when things go wrong. Get the failure cases right and the happy path takes care of itself.",
   },
   {
+    slug: "atlas-ui",
     title: "Atlas UI",
     kind: "Open source",
     blurb: "Accessible React component library",
@@ -118,9 +206,34 @@ export const projects: Project[] = [
       "A small, typed component library on Radix primitives. Keyboard-first, themeable with CSS variables, documented in the open.",
     tags: ["React", "Radix UI", "Storybook", "a11y"],
     stat: { value: "30+", label: "components, all accessible" },
-    href: "#",
     theme: "light",
     tint: "#5b4bd6",
+    year: "2025",
+    role: "Creator and maintainer",
+    duration: "Ongoing",
+    challenge:
+      "I kept rebuilding the same dialog, menu and tabs on every project, each time slightly worse for keyboard users. Atlas is the version I only have to get right once.",
+    approach: [
+      {
+        title: "Accessible underneath",
+        body: "Every component sits on Radix primitives, so focus management, keyboard support and screen reader behaviour come correct by default.",
+      },
+      {
+        title: "Themeable on top",
+        body: "Styling runs on CSS variables. Change a handful of tokens and the whole library follows, with no build step and no runtime cost.",
+      },
+      {
+        title: "Documented in the open",
+        body: "Each component ships with typed props, usage examples and interaction tests in Storybook, so the docs cannot drift from the code.",
+      },
+    ],
+    results: [
+      { value: "30+", label: "accessible components" },
+      { value: "100%", label: "keyboard navigable" },
+      { value: "0", label: "runtime styling dependencies" },
+    ],
+    takeaway:
+      "Accessibility is far cheaper as a foundation than as a fix. Building it in once beats patching it in forever.",
   },
 ];
 
