@@ -5,7 +5,7 @@ import { Reveal, SectionLabel, TextRoll } from "@/components/ui/bits";
 
 const themes: Record<Project["theme"], { card: string; sub: string; tag: string; button: string }> = {
   light: {
-    card: "bg-[#fbfaf5] text-ink border-line",
+    card: "bg-card text-ink border-line",
     sub: "text-muted",
     tag: "border-line",
     button: "bg-ink text-paper",

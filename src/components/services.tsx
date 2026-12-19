@@ -1,10 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/data";
 import { Reveal } from "@/components/ui/bits";
+import { Drips } from "@/components/symbiote";
 
 export function Services() {
   return (
-    <section id="services" data-dark className="bg-ink py-24 text-paper md:py-36">
+    <section id="services" data-dark className="relative bg-ink py-24 text-paper md:py-36">
+      <Drips className="text-ink" />
       <div className="shell">
         <p className="label flex items-center gap-3 text-paper/60">
           <span className="size-1.5 rounded-full bg-accent" />

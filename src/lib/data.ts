@@ -182,6 +182,10 @@ export const faqs = [
     a: "tell me the goal, not just the task. specific feedback, early and often. then let me run.",
   },
   {
+    q: "What is with the spider and the black goo?",
+    a: "big fan. the spider keeps me company, and the symbiote handles the late-night commits. try the blob in the corner. we make a good team.",
+  },
+  {
     q: "What do you still suck at?",
     a: "estimating how long 'one small animation tweak' takes. it is never small.",
   },

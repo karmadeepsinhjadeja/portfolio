@@ -90,7 +90,7 @@ function SpiderIcon() {
 export function Spider() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 14, mass: 0.6 });
-  const height = useTransform(progress, (p) => `calc(84px + ${p.toFixed(4)} * (100vh - 230px))`);
+  const height = useTransform(progress, (p) => `calc(84px + ${p.toFixed(4)} * (100vh - 300px))`);
 
 
   // Thread and spider are two layers that sway in step. The thread layer blends with the
