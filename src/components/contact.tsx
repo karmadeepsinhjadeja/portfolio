@@ -59,7 +59,7 @@ export function Contact() {
         Let&apos;s build
       </p>
 
-      <div className="bg-ink">
+      <div data-dark className="bg-ink">
         <div className="shell">
           <ul className="grid grid-cols-2 border-b border-paper/15 md:grid-cols-4">
             {socials.map((social, i) => (

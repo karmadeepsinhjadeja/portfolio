@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function Marquee() {
   const items = [...stack, ...stack];
   return (
-    <div className="overflow-hidden border-y border-line bg-ink py-4 text-paper" aria-hidden>
+    <div data-dark className="overflow-hidden border-y border-line bg-ink py-4 text-paper" aria-hidden>
       <div className="flex w-max animate-marquee">
         {[0, 1].map((copy) => (
           <ul key={copy} className="flex shrink-0 items-center">

@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTime,
+  useTransform,
+} from "motion/react";
 import { cn, EASE, INTRO_DELAY } from "@/lib/utils";
 
 /** A quarter cobweb that sits in a corner. Purely decorative. */
@@ -54,22 +63,25 @@ export function CornerWeb({ className }: { className?: string }) {
 }
 
 function SpiderIcon() {
+  // One side's legs; the other side is the same group mirrored.
+  const legs = (
+    <path d="M55 37 65 25 61 8M58 42 77 33 93 45M57 48 76 53 85 82M54 53 66 67 64 97" />
+  );
   return (
     <svg
-      viewBox="0 0 48 48"
-      className="size-10 md:size-12"
-      fill="none"
-      style={{ filter: "drop-shadow(0 0 1.5px var(--paper))" }}
+      viewBox="0 0 100 100"
+      className="size-14 md:size-[4.5rem]"
+      fill="currentColor"
+      // A paper-coloured halo: invisible on light sections, an outline on dark ones.
+      style={{ filter: "drop-shadow(0 0 0.6px var(--paper)) drop-shadow(0 0 0.6px var(--paper)) drop-shadow(0 0 1px var(--paper))" }}
     >
-      <g stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 20 10 14 5 5M18 24 7 22 2 15M18 28 7 31 3 40M20 32 12 39 11 46" />
-        <path d="M29 20 38 14 43 5M30 24 41 22 46 15M30 28 41 31 45 40M28 32 36 39 37 46" />
+      <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M50 0V32" strokeWidth="1.2" />
+        {legs}
+        <g transform="matrix(-1 0 0 1 100 0)">{legs}</g>
       </g>
-      <ellipse cx="24" cy="29" rx="8" ry="10" fill="var(--ink)" />
-      <circle cx="24" cy="17" r="5.5" fill="var(--ink)" />
-      <path d="M24 23l3.5 5-3.5 2.5-3.5-2.5zM24 30.5l3.5 2.5-3.5 5-3.5-5z" fill="var(--accent)" />
-      <circle cx="22" cy="15.5" r="1" fill="var(--paper)" />
-      <circle cx="26" cy="15.5" r="1" fill="var(--paper)" />
+      <ellipse cx="50" cy="42" rx="9.5" ry="11.5" />
+      <circle cx="50" cy="55" r="4.5" />
     </svg>
   );
 }
@@ -80,29 +92,42 @@ export function Spider() {
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 14, mass: 0.6 });
   const height = useTransform(progress, (p) => `calc(84px + ${p.toFixed(4)} * (100vh - 230px))`);
 
+
+  // Thread and spider are two layers that sway in step. The thread layer blends with the
+  // page (difference), so it is black on light sections and white on dark ones. Blending
+  // has to sit on the fixed layer itself: a transformed parent would isolate it.
+  const layer =
+    "pointer-events-none fixed right-3 top-0 flex w-14 origin-top flex-col items-center md:right-4 md:w-[4.5rem]";
+  // One shared pair of motion values drives both layers, so they can never drift apart.
+  const time = useTime();
+  const rotate = useTransform(time, (t) => 2.5 * Math.cos((t / 5000) * Math.PI * 2));
+  const y = useMotionValue(-200);
+  useEffect(() => {
+    const controls = animate(y, 0, { duration: 1.2, ease: EASE, delay: INTRO_DELAY + 0.6 });
+    return () => controls.stop();
+  }, [y]);
+  const sway = { style: { y, rotate } };
+
   return (
-    <motion.div
-      className="pointer-events-none fixed right-3 top-0 z-[45] flex origin-top flex-col items-center md:right-4"
-      initial={{ y: -200 }}
-      animate={{ y: 0, rotate: [2.5, -2.5, 2.5] }}
-      transition={{
-        y: { duration: 1.2, ease: EASE, delay: INTRO_DELAY + 0.6 },
-        rotate: { duration: 5, ease: "easeInOut", repeat: Infinity },
-      }}
-    >
-      <motion.span aria-hidden className="block w-px bg-paper mix-blend-difference" style={{ height }} />
-      <motion.a
-        href="#top"
-        aria-label="Back to top"
-        title="Back to top"
-        className="pointer-events-auto -mt-2 block cursor-pointer"
-        whileHover={{ scale: 1.2, rotate: [0, -12, 12, -8, 0] }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ duration: 0.5 }}
-      >
-        <SpiderIcon />
-      </motion.a>
-    </motion.div>
+    <>
+      <motion.div aria-hidden className={cn(layer, "z-[45] mix-blend-difference")} {...sway}>
+        <motion.span className="block w-px bg-white" style={{ height }} />
+      </motion.div>
+      <motion.div className={cn(layer, "z-[46]")} {...sway}>
+        <motion.span aria-hidden className="block w-px" style={{ height }} />
+        <motion.a
+          href="#top"
+          aria-label="Back to top"
+          title="Back to top"
+          className="pointer-events-auto -mt-px block origin-top cursor-pointer text-ink"
+          whileHover={{ scale: 1.2 }}
+          whileTap={{ scale: 0.9 }}
+          transition={{ duration: 0.3 }}
+        >
+          <SpiderIcon />
+        </motion.a>
+      </motion.div>
+    </>
   );
 }
 
@@ -130,12 +155,12 @@ export function WebShots() {
   }, []);
 
   return (
-    <svg aria-hidden className="pointer-events-none fixed inset-0 z-[90] size-full">
+    <svg aria-hidden className="pointer-events-none fixed inset-0 z-[90] size-full mix-blend-difference">
       <AnimatePresence>
         {shots.map((shot) => (
           <motion.g
             key={shot.id}
-            stroke="var(--ink)"
+            stroke="#fff"
             strokeWidth="1.5"
             strokeLinecap="round"
             fill="none"

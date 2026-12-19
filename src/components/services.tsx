@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/bits";
 
 export function Services() {
   return (
-    <section id="services" className="bg-ink py-24 text-paper md:py-36">
+    <section id="services" data-dark className="bg-ink py-24 text-paper md:py-36">
       <div className="shell">
         <p className="label flex items-center gap-3 text-paper/60">
           <span className="size-1.5 rounded-full bg-accent" />
