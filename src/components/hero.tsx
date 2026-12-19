@@ -79,11 +79,11 @@ export function Hero() {
         <span>Portfolio ©{site.year}</span>
       </Fade>
 
-      <h1 className="mt-16 font-display uppercase leading-[0.86] text-accent">
+      <h1 className="@container mt-16 font-display uppercase leading-[0.86] text-accent">
         <span className="sr-only">
           Hello. Meet {site.firstName}, {site.tagline}
         </span>
-        <span aria-hidden className="block text-[clamp(4rem,15vw,15rem)]">
+        <span aria-hidden className="block text-[15cqw]">
           <span className="flex items-center gap-[0.25em]">
             <Line>Hello</Line>
             <Fade delay={0.9}>
@@ -99,7 +99,7 @@ export function Hero() {
             </Fade>
           </span>
         </span>
-        <span aria-hidden className="block text-[clamp(3.5rem,19.5vw,20rem)]">
+        <span aria-hidden className="block text-[20.5cqw]">
           <Line delay={0.2}>{site.firstName}</Line>
         </span>
       </h1>
