@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Anton, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { Symbiote } from "@/components/symbiote";
 import { site } from "@/lib/data";
 import "./globals.css";
 
@@ -38,6 +39,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SmoothScroll />
         </Suspense>
         {children}
+        {/* lives in the layout so the toggle and its state carry across every page */}
+        <Symbiote />
       </body>
     </html>
   );
