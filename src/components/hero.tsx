@@ -6,6 +6,7 @@ import { ArrowDown } from "lucide-react";
 import { greetings, site } from "@/lib/data";
 import { EASE, INTRO_DELAY } from "@/lib/utils";
 import { BracketLink } from "@/components/ui/bits";
+import { CornerWeb } from "@/components/spider";
 
 function Line({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   return (
@@ -66,7 +67,8 @@ function Fade({ children, delay, className }: { children: ReactNode; delay: numb
 
 export function Hero() {
   return (
-    <section id="top" className="shell flex min-h-svh flex-col justify-end pb-8 pt-28">
+    <section id="top" className="shell relative flex min-h-svh flex-col justify-end pb-8 pt-28">
+      <CornerWeb className="w-[min(46vw,26rem)] text-ink/25" />
       <Fade delay={0.5} className="label mb-auto flex items-center justify-between text-muted">
         <span className="flex items-center gap-2">
           <span className="relative flex size-2">
@@ -75,7 +77,7 @@ export function Hero() {
           </span>
           {site.availability}
         </span>
-        <span className="hidden sm:block">Based in {site.location} · Working worldwide</span>
+        <span className="hidden sm:block">Your friendly neighbourhood developer · {site.location}</span>
         <span>Portfolio ©{site.year}</span>
       </Fade>
 

@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { site, socials } from "@/lib/data";
 import { BracketLink, TextRoll } from "@/components/ui/bits";
+import { CornerWeb } from "@/components/spider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -30,7 +31,8 @@ export function Contact() {
   );
 
   return (
-    <footer id="contact" ref={ref} className="overflow-hidden bg-accent pt-24 text-paper md:pt-36">
+    <footer id="contact" ref={ref} className="relative overflow-hidden bg-accent pt-24 text-paper md:pt-36">
+      <CornerWeb className="w-[min(50vw,30rem)] text-ink/35" />
       <div className="shell">
         <p className="label flex items-center gap-3">
           <span className="size-1.5 rounded-full bg-paper" />
