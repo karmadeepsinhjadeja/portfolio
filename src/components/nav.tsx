@@ -1,13 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/data";
 import { EASE, INTRO_DELAY } from "@/lib/utils";
 import { TextRoll } from "@/components/ui/bits";
 
-export function Nav() {
+/**
+ * On the home page links are plain hash anchors (smooth-scrolled by Lenis).
+ * On other pages they route back to the home page section.
+ */
+function NavLink({ home, href, ...props }: ComponentProps<"a"> & { home: boolean; href: string }) {
+  // The contact footer exists on every page, so that link always stays on the page.
+  return home || href === "#contact" ? <a href={href} {...props} /> : <Link href={`/${href}`} {...props} />;
+}
+
+export function Nav({ home = true }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -22,31 +32,33 @@ export function Nav() {
         className="fixed inset-x-0 top-0 z-50"
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: EASE, delay: INTRO_DELAY + 0.3 }}
+        transition={{ duration: 0.8, ease: EASE, delay: home ? INTRO_DELAY + 0.3 : 0.1 }}
       >
         <div className="shell flex items-center justify-between py-4">
-          <a href="#top" className="text-lg font-semibold tracking-tight">
+          <NavLink home={home} href="#top" className="text-lg font-semibold tracking-tight">
             {site.firstName}
             <span className="text-accent">.</span>
-          </a>
+          </NavLink>
 
           <nav
             aria-label="Primary"
             className="hidden items-center gap-1 rounded-full border border-line bg-paper/80 p-1 backdrop-blur-md md:flex"
           >
             {nav.slice(0, 4).map((item) => (
-              <a
+              <NavLink
+                home={home}
                 key={item.href}
                 href={item.href}
                 className="group rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
               >
                 <TextRoll>{item.label}</TextRoll>
-              </a>
+              </NavLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
+            <NavLink
+              home={home}
               href="#contact"
               className="group flex items-center gap-2 rounded-full bg-accent py-1.5 pl-4 pr-1.5 text-sm font-semibold text-paper"
             >
@@ -54,7 +66,7 @@ export function Nav() {
               <span className="grid size-7 place-items-center rounded-full bg-paper text-accent transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="size-4" />
               </span>
-            </a>
+            </NavLink>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -80,7 +92,8 @@ export function Nav() {
             <ul>
               {nav.map((item, i) => (
                 <li key={item.href} className="border-t border-paper/25">
-                  <a
+                  <NavLink
+                    home={home}
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="flex items-baseline gap-4 py-3"
@@ -89,7 +102,7 @@ export function Nav() {
                     <span className="font-display text-5xl uppercase leading-none">
                       {item.label}
                     </span>
-                  </a>
+                  </NavLink>
                 </li>
               ))}
             </ul>

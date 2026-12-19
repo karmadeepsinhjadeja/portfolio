@@ -87,7 +87,7 @@ function SpiderIcon() {
 }
 
 /** A spider on a silk thread that lowers itself as you scroll. Click it to climb back to the top. */
-export function Spider() {
+export function Spider({ delay = INTRO_DELAY + 0.6 }: { delay?: number }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 14, mass: 0.6 });
   const height = useTransform(progress, (p) => `calc(84px + ${p.toFixed(4)} * (100vh - 300px))`);
@@ -103,9 +103,9 @@ export function Spider() {
   const rotate = useTransform(time, (t) => 2.5 * Math.cos((t / 5000) * Math.PI * 2));
   const y = useMotionValue(-200);
   useEffect(() => {
-    const controls = animate(y, 0, { duration: 1.2, ease: EASE, delay: INTRO_DELAY + 0.6 });
+    const controls = animate(y, 0, { duration: 1.2, ease: EASE, delay });
     return () => controls.stop();
-  }, [y]);
+  }, [y, delay]);
   const sway = { style: { y, rotate } };
 
   return (
