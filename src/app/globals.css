@@ -8,6 +8,18 @@
   --muted: #6b665c;
   --line: #d3cec0;
   --accent: #e63b1f;
+  --card: #fbfaf5;
+}
+
+/* Symbiote mode: the palette flips to black, toggled by <Symbiote />. */
+html.symbiote {
+  --paper: #0b0a0a;
+  --paper-2: #171514;
+  --ink: #f2efe6;
+  --ink-2: #e2ded2;
+  --muted: #9b958a;
+  --line: #2f2b28;
+  --card: #151312;
 }
 
 @theme inline {
@@ -18,18 +30,32 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-card: var(--card);
   --font-sans: var(--font-inter-tight);
   --font-mono: var(--font-jetbrains);
   --font-display: var(--font-anton);
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
+  --animate-blob: blob 6s ease-in-out infinite;
   --animate-acc-down: acc-down 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   --animate-acc-up: acc-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes marquee {
     to {
       transform: translateX(-50%);
+    }
+  }
+  @keyframes blob {
+    0%,
+    100% {
+      border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+    33% {
+      border-radius: 62% 38% 55% 45% / 45% 60% 40% 55%;
+    }
+    66% {
+      border-radius: 42% 58% 44% 56% / 58% 42% 58% 42%;
     }
   }
   @keyframes blink {

@@ -7,6 +7,7 @@ import { Preloader } from "@/components/preloader";
 import { Spider, WebShots } from "@/components/spider";
 import { Services } from "@/components/services";
 import { Skills } from "@/components/skills";
+import { Symbiote } from "@/components/symbiote";
 import { Work } from "@/components/work";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <Nav />
       <Spider />
       <WebShots />
+      <Symbiote />
       <main>
         <Hero />
         <Marquee />
