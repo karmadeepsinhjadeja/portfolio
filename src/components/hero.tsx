@@ -83,7 +83,7 @@ export function Hero() {
 
       <h1 className="@container mt-16 font-display uppercase leading-[0.86] text-accent">
         <span className="sr-only">
-          Hello. Meet {site.firstName}, {site.tagline}
+          Hello. I am {site.firstName}, {site.tagline}
         </span>
         <span aria-hidden className="block text-[15cqw]">
           <span className="flex items-center gap-[0.25em]">
@@ -93,7 +93,7 @@ export function Hero() {
             </Fade>
           </span>
           <span className="flex items-end justify-between gap-6">
-            <Line delay={0.1}>Meet</Line>
+            <Line delay={0.1}>I am</Line>
             <Fade delay={1} className="mb-[0.12em] hidden max-w-[22ch] md:block">
               <span className="label block text-right leading-relaxed text-ink">
                 {site.tagline}

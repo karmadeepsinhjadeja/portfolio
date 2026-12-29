@@ -15,7 +15,7 @@ export default function Home() {
       <Preloader />
       <Nav />
       <Spider />
-      <WebShots />
+      {/* <WebShots /> */}
       <main>
         <Hero />
         <Marquee />

@@ -37,7 +37,7 @@ export default function ProjectPage({ params }: Props) {
     <>
       <Nav home={false} />
       <Spider delay={0.4} />
-      <WebShots />
+      {/* <WebShots /> */}
       <Suspense fallback={<main id="top" className="min-h-svh" />}>
         <ProjectBody params={params} />
       </Suspense>
