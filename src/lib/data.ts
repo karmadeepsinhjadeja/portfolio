@@ -1,62 +1,73 @@
-// All site content lives here. Edit this file to make the portfolio yours.
+// Portfolio content customized for Karmadeepsinh Jadeja.
+// Replace the contact placeholders and add verified project URLs/screenshots before publishing.
 
 export const site = {
   name: "Karmadeepsinh Jadeja",
   firstName: "Karmadeep",
-  role: "React & Next.js Developer",
-  tagline: "A React / Next.js developer who ships.",
+  role: "Frontend Developer",
+  tagline: "I build thoughtful, scalable web applications with React and Next.js.",
   location: "India",
-  // TODO: replace with your real contact details
-  email: "hello@yourdomain.com",
-  availability: "Available for work",
+  // Add your real professional email before publishing.
+  email: "karmadeepsinhjadeja444@gmail.com",
+  availability: "Open to meaningful conversations",
   year: 2026,
+  // Keep /resume.pdf only after adding your actual resume to the public folder.
   resumeUrl: "/resume.pdf",
 };
 
 export const nav = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Skills", href: "#skills" },
+  { label: "Expertise", href: "#services" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const greetings = [
   "{{ first name }}",
-  "{{ founder }}",
   "{{ recruiter }}",
-  "{{ fellow dev }}",
-  "{{ stranger }}",
+  "{{ fellow developer }}",
+  "{{ designer }}",
+  "{{ curious visitor }}",
 ];
 
 export const stack = [
   "React",
   "Next.js",
   "TypeScript",
+  "JavaScript",
   "Tailwind CSS",
-  "Motion",
-  "GSAP",
-  "Node.js",
   "shadcn/ui",
-  "Radix UI",
-  "Three.js",
+  "Redux Toolkit",
+  "TanStack Query",
+  "Formik",
+  "Yup",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "REST APIs",
+  "AWS S3",
+  "AWS Lambda",
+  "Git",
+  "GitHub",
 ];
 
 export const statement =
-  "A website is the first handshake with your users. I build interfaces in React and Next.js that load fast, feel alive, and hold up when real people start clicking.";
+  "I turn complex requirements into clear, reliable digital experiences. I build frontend applications that are thoughtfully structured, connected to real data, and designed to grow with the product.";
 
 export const pillars = [
   {
-    title: "What I do",
-    body: "Frontends built from a blank file: App Router architecture, typed components, design systems and the motion that ties it together.",
+    title: "What I build",
+    body: "React and Next.js applications, analytics dashboards, admin panels, multi-role platforms, and API-driven product experiences.",
   },
   {
-    title: "Who it's for",
-    body: "Founders, studios and product teams who need a developer that cares how it looks as much as how it runs.",
+    title: "How I work",
+    body: "I focus on maintainable component architecture, reliable API integration, practical state management, responsive interfaces, and clear user workflows.",
   },
   {
-    title: "What you get",
-    body: "A codebase your team can read, a site that scores green on Core Web Vitals, and no surprises on launch day.",
+    title: "Where I'm growing",
+    body: "Alongside frontend engineering, I'm expanding into Python, FastAPI, backend development, and AI-powered applications.",
   },
 ];
 
@@ -70,7 +81,6 @@ export type Project = {
   stat: { value: string; label: string };
   theme: "light" | "dark" | "accent";
   tint: string;
-  // Case-study page content
   year: string;
   role: string;
   duration: string;
@@ -81,233 +91,240 @@ export type Project = {
   takeaway: string;
 };
 
-// TODO: these are placeholder projects. Swap in your own work.
 export const projects: Project[] = [
   {
-    slug: "ledgerline",
-    title: "Ledgerline",
-    kind: "SaaS dashboard",
-    blurb: "Analytics dashboard for a fintech startup",
+    slug: "cilansify",
+    title: "Cilansify",
+    kind: "Project management & analytics",
+    blurb: "A project-focused platform with reporting and time-tracking workflows.",
     description:
-      "A data-heavy dashboard rebuilt on the App Router with streaming server components, so the charts arrive before the user finishes blinking.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Charts"],
-    stat: { value: "12", label: "screens, designed and built" },
+      "Cilansify is a project management application that brings project information, work tracking, and reporting into a structured interface. My work has focused on building the frontend experience and translating product requirements into reusable, API-driven screens.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "REST APIs"],
+    stat: { value: "API", label: "driven application workflows" },
     theme: "light",
     tint: "#2f7f78",
     year: "2026",
-    role: "Frontend developer",
-    duration: "8 weeks",
+    role: "Frontend Developer",
+    duration: "Ongoing",
     challenge:
-      "The old dashboard loaded every chart on the client, so finance teams stared at spinners before they saw a single number. The brief was simple to say and hard to do: make the numbers show up first.",
+      "The application needs clear workflows for managing projects and understanding time spent across users and projects. The interface must make reporting data easy to filter and interpret.",
     approach: [
       {
-        title: "Server first",
-        body: "Moved data fetching into server components and streamed each panel as it resolved, so the page is useful long before it is complete.",
+        title: "Structured application UI",
+        body: "Built reusable frontend components and organized application screens around the product's project and reporting workflows.",
       },
       {
-        title: "A real design system",
-        body: "Rebuilt the UI on typed, composable components with shared tokens, replacing four slightly different versions of the same table.",
+        title: "Reporting experiences",
+        body: "Worked on user-based and project-based reporting views, including date-range filters, project and user filters, summary cards, and chart visualizations.",
       },
       {
-        title: "Charts that keep up",
-        body: "Virtualised long tables and memoised chart data so filtering a year of transactions stays smooth on an ordinary laptop.",
+        title: "API-connected state",
+        body: "Integrated API-driven data into the interface and used frontend data and state-management patterns to support interactive workflows.",
       },
     ],
     results: [
-      { value: "12", label: "screens designed and built" },
-      { value: "3x", label: "faster first meaningful paint" },
-      { value: "1", label: "component library instead of four" },
+      { value: "2", label: "reporting perspectives: user and project" },
+      { value: "API", label: "connected data and filters" },
+      { value: "UI", label: "reusable application components" },
     ],
     takeaway:
-      "Speed is a feature. Nobody thanked us for the architecture, but everybody noticed the dashboard stopped making them wait.",
+      "Good reporting interfaces do more than display numbers: they help people explore the data and understand what is happening.",
   },
   {
-    slug: "northwind",
-    title: "Northwind",
-    kind: "E-commerce",
-    blurb: "Headless storefront for a furniture brand",
+    slug: "my-contribution",
+    title: "My Contribution",
+    kind: "Social impact platform",
+    blurb: "A platform for individuals, NGOs, and corporations to share social-impact contributions.",
     description:
-      "A headless storefront with instant filtering, optimistic cart updates and product pages that sell the product properly.",
-    tags: ["Next.js", "Headless CMS", "Motion", "Stripe"],
-    stat: { value: "8", label: "templates, fully responsive" },
+      "My Contribution is a social-impact platform designed around different user types and contribution workflows. The product includes media-rich submissions, category-based content, authentication, and application-wide data flows.",
+    tags: ["Next.js", "React", "TypeScript", "Redux", "REST APIs", "AWS S3"],
+    stat: { value: "3", label: "user types supported" },
     theme: "dark",
     tint: "#e88a2e",
     year: "2026",
-    role: "Design and development",
-    duration: "6 weeks",
-    challenge:
-      "A furniture brand with beautiful photography and a storefront that buried it. Filtering reloaded the page, the cart felt slow, and product pages read like spreadsheets.",
-    approach: [
-      {
-        title: "Instant filtering",
-        body: "Filters live in the URL and update the grid without a reload, so every filtered view is shareable and the back button behaves.",
-      },
-      {
-        title: "An optimistic cart",
-        body: "The cart updates the moment you tap, then reconciles with the server in the background. It feels immediate because it is.",
-      },
-      {
-        title: "Pages that sell",
-        body: "Large imagery, clear dimensions and a sticky buy panel, with motion used to guide the eye rather than decorate.",
-      },
-    ],
-    results: [
-      { value: "8", label: "responsive templates" },
-      { value: "0", label: "full page reloads while shopping" },
-      { value: "95+", label: "Lighthouse performance score" },
-    ],
-    takeaway:
-      "Good e-commerce gets out of the way. The best compliment was that nobody mentioned the website, only the sofas.",
-  },
-  {
-    slug: "pulse",
-    title: "Pulse",
-    kind: "Web app",
-    blurb: "Realtime team chat and presence",
-    description:
-      "Realtime messaging with presence, typing indicators and offline support. Feels native, runs in a tab.",
-    tags: ["React", "WebSockets", "Zustand", "PWA"],
-    stat: { value: "60", label: "fps, even on a budget phone" },
-    theme: "accent",
-    tint: "#121110",
-    year: "2025",
-    role: "Frontend developer",
-    duration: "10 weeks",
-    challenge:
-      "Chat is easy until two people type at once on a bad connection. Pulse needed to feel as quick as a native app while living entirely in the browser.",
-    approach: [
-      {
-        title: "State that stays honest",
-        body: "A small, predictable store handles messages, presence and drafts, with optimistic sends that roll back cleanly when the network disagrees.",
-      },
-      {
-        title: "Built for bad wifi",
-        body: "Messages queue offline and sync on reconnect. The app installs as a PWA and opens instantly from the home screen.",
-      },
-      {
-        title: "Smooth by default",
-        body: "Virtualised message lists and careful rendering keep scrolling at sixty frames a second, even in a channel with years of history.",
-      },
-    ],
-    results: [
-      { value: "60", label: "fps on a budget phone" },
-      { value: "<100ms", label: "perceived send time" },
-      { value: "100%", label: "usable offline" },
-    ],
-    takeaway:
-      "Realtime is mostly about what happens when things go wrong. Get the failure cases right and the happy path takes care of itself.",
-  },
-  {
-    slug: "atlas-ui",
-    title: "Atlas UI",
-    kind: "Open source",
-    blurb: "Accessible React component library",
-    description:
-      "A small, typed component library on Radix primitives. Keyboard-first, themeable with CSS variables, documented in the open.",
-    tags: ["React", "Radix UI", "Storybook", "a11y"],
-    stat: { value: "30+", label: "components, all accessible" },
-    theme: "light",
-    tint: "#5b4bd6",
-    year: "2025",
-    role: "Creator and maintainer",
+    role: "Frontend Developer",
     duration: "Ongoing",
     challenge:
-      "I kept rebuilding the same dialog, menu and tabs on every project, each time slightly worse for keyboard users. Atlas is the version I only have to get right once.",
+      "The platform needs to support distinct experiences for individuals, NGOs, and corporations while making contribution submission and media handling straightforward.",
     approach: [
       {
-        title: "Accessible underneath",
-        body: "Every component sits on Radix primitives, so focus management, keyboard support and screen reader behaviour come correct by default.",
+        title: "Multi-user workflows",
+        body: "Worked on frontend flows for INDIVIDUAL, NGO, and CORPORATE users, including authentication and application state.",
       },
       {
-        title: "Themeable on top",
-        body: "Styling runs on CSS variables. Change a handful of tokens and the whole library follows, with no build step and no runtime cost.",
+        title: "Media contribution experience",
+        body: "Integrated media-related workflows involving uploads, image handling, and AWS S3 storage.",
       },
       {
-        title: "Documented in the open",
-        body: "Each component ships with typed props, usage examples and interaction tests in Storybook, so the docs cannot drift from the code.",
+        title: "Connected application features",
+        body: "Worked with REST APIs, Redux-based state management, and socket connectivity as part of the application experience.",
       },
     ],
     results: [
-      { value: "30+", label: "accessible components" },
-      { value: "100%", label: "keyboard navigable" },
-      { value: "0", label: "runtime styling dependencies" },
+      { value: "3", label: "supported user categories" },
+      { value: "5", label: "maximum media items per contribution" },
+      { value: "API", label: "integrated application workflows" },
     ],
     takeaway:
-      "Accessibility is far cheaper as a foundation than as a fix. Building it in once beats patching it in forever.",
+      "A multi-role product needs more than separate screens: its shared workflows, permissions, and content model must work together consistently.",
+  },
+  {
+    slug: "jain-sangh",
+    title: "Jain Sangh",
+    kind: "Community management platform",
+    blurb: "A digital platform for community services, mandals, matrimony, and Tirth administration.",
+    description:
+      "Jain Sangh is a community-focused application with administrative tools and modules for services such as matrimony, mandal management, and Tirth facility information. The frontend includes role-aware experiences and data-driven management workflows.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux", "REST APIs"],
+    stat: { value: "RBAC", label: "role-aware application experience" },
+    theme: "accent",
+    tint: "#121110",
+    year: "2026",
+    role: "Frontend Developer",
+    duration: "Ongoing",
+    challenge:
+      "The platform brings several community and administrative workflows together. Its interface needs to present the right navigation and management features for different roles without making the experience complicated.",
+    approach: [
+      {
+        title: "Role-aware interfaces",
+        body: "Worked on dynamic navigation and administrative experiences that account for different user roles and mandal contexts.",
+      },
+      {
+        title: "Community modules",
+        body: "Developed frontend features and workflows related to matrimony, family members, mandal administration, and Tirth facilities.",
+      },
+      {
+        title: "Reusable forms and data views",
+        body: "Worked on API-connected forms, facility management interfaces, and reusable components for administrative tasks.",
+      },
+    ],
+    results: [
+      { value: "RBAC", label: "role-aware navigation and workflows" },
+      { value: "API", label: "connected management modules" },
+      { value: "UI", label: "reusable administrative interfaces" },
+    ],
+    takeaway:
+      "Community platforms work best when complex administration is organized into clear, accessible workflows.",
+  },
+  {
+    slug: "expense-tracker",
+    title: "Expense Tracker",
+    kind: "Full-stack learning project",
+    blurb: "A personal finance application built while exploring full-stack development.",
+    description:
+      "An expense-tracking application concept built with a Next.js frontend and a Python FastAPI backend. The project explores user authentication, expense records, categories, and a PostgreSQL data model.",
+    tags: ["Next.js", "React", "Python", "FastAPI", "PostgreSQL", "JWT"],
+    stat: { value: "Full-stack", label: "learning project" },
+    theme: "light",
+    tint: "#5b4bd6",
+    year: "2026",
+    role: "Personal project",
+    duration: "Ongoing",
+    challenge:
+      "The goal is to understand and implement a complete application flow, from frontend forms and authentication to backend endpoints and persistent relational data.",
+    approach: [
+      {
+        title: "API backend",
+        body: "Built practice APIs with FastAPI and SQLAlchemy, backed by PostgreSQL.",
+      },
+      {
+        title: "Authentication",
+        body: "Worked through registration, login, password hashing, JWT authentication, and token-expiration handling.",
+      },
+      {
+        title: "Frontend integration",
+        body: "Planned a Next.js interface for managing expenses, categories, budgets, and monthly summaries.",
+      },
+    ],
+    results: [
+      { value: "FastAPI", label: "backend framework" },
+      { value: "PostgreSQL", label: "relational database" },
+      { value: "JWT", label: "authentication workflow explored" },
+    ],
+    takeaway:
+      "Building a backend alongside the frontend has helped me understand the full lifecycle of application data and authentication.",
   },
 ];
 
 export const skills = [
+  "JavaScript",
+  "TypeScript",
   "React",
   "Next.js",
-  "TypeScript",
+  "HTML5",
+  "CSS3",
   "Tailwind CSS",
-  "Motion",
-  "GSAP",
-  "Node.js",
-  "REST & GraphQL",
-  "Accessibility",
-  "Performance",
+  "shadcn/ui",
+  "Redux Toolkit",
+  "TanStack Query",
+  "Formik",
+  "Yup",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "SQLAlchemy",
+  "REST API integration",
+  "AWS S3",
+  "AWS Lambda",
+  "WebSockets",
+  "Git",
+  "GitHub",
+  "Postman",
 ];
 
 export const services = [
   {
-    title: "Frontend development",
-    body: "Pixel-accurate React builds from Figma, with components you can actually reuse.",
+    title: "Frontend engineering",
+    body: "Building responsive, maintainable web applications with React, Next.js, TypeScript, and reusable component patterns.",
   },
   {
-    title: "Next.js applications",
-    body: "App Router, server components, caching and auth. Production-ready, not demo-ready.",
+    title: "Dashboards & admin applications",
+    body: "Developing data-driven dashboards, reporting interfaces, admin panels, and multi-role application workflows.",
   },
   {
-    title: "Motion & interaction",
-    body: "Scroll choreography, page transitions and micro-interactions with Motion and GSAP.",
+    title: "API integration & state management",
+    body: "Connecting frontend experiences to REST APIs and managing server and application state with tools such as TanStack Query and Redux Toolkit.",
   },
   {
-    title: "Performance",
-    body: "Bundle diets, image strategy and render tuning until the Lighthouse report goes green.",
+    title: "UI implementation",
+    body: "Turning product requirements and design references into consistent, accessible, responsive interfaces.",
   },
   {
-    title: "Care & support",
-    body: "Fixes, upgrades and new features after launch, for as long as you need.",
+    title: "Full-stack & AI exploration",
+    body: "Expanding beyond frontend with Python, FastAPI, PostgreSQL, and practical AI and LLM integrations.",
   },
 ];
 
 export const faqs = [
   {
-    q: "How soon are you ready to start?",
-    a: "yesterday. realistically, within a week of a clear brief.",
+    q: "What do you specialize in?",
+    a: "I work primarily on frontend engineering with React, Next.js, and TypeScript, building dashboards, admin panels, and API-driven web applications.",
   },
   {
-    q: "Why React and Next.js?",
-    a: "because they let me ship fast without painting you into a corner. server components for speed, React for everything interactive, one codebase for both.",
+    q: "Do you work with backend technologies?",
+    a: "Yes. I have been learning and building with Python, FastAPI, PostgreSQL, and SQLAlchemy to strengthen my full-stack development skills.",
   },
   {
-    q: "Do you work from a design, or do you design too?",
-    a: "both. hand me a Figma file and i'll match it to the pixel. hand me a rough idea and i'll get you to something worth building.",
+    q: "What kinds of products have you worked on?",
+    a: "My work includes project management and analytics, social-impact workflows, and community and administrative platforms.",
   },
   {
-    q: "Who should not hire you?",
-    a: "anyone who wants a template with the logo swapped. i ask questions, push back when something hurts the user, and care a little too much about load times.",
+    q: "How do you approach application architecture?",
+    a: "I focus on clear feature organization, reusable components, typed code, predictable state management, and API integration that is maintainable as the application grows.",
   },
   {
-    q: "What's the fastest way to get your best work?",
-    a: "tell me the goal, not just the task. specific feedback, early and often. then let me run.",
+    q: "What are you learning now?",
+    a: "I'm growing my skills in AI engineering, LLM integrations, RAG systems, intelligent agents, and backend architecture.",
   },
   {
-    q: "What is with the spider and the black goo?",
-    a: "big fan. the spider keeps me company, and the symbiote handles the late-night commits. try the blob in the corner. we make a good team.",
-  },
-  {
-    q: "What do you still suck at?",
-    a: "estimating how long 'one small animation tweak' takes. it is never small.",
+    q: "Are you open to connecting?",
+    a: "I'm currently employed and interested in connecting with developers, designers, and people building useful products. You can reach me through the contact links on this site.",
   },
 ];
 
 export const socials = [
-  // TODO: replace with your real profiles
-  { label: "GitHub", href: "https://github.com/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "Twitter", href: "https://x.com/" },
+  // Replace these placeholders with your real profile URLs before publishing.
+  { label: "GitHub", href: "https://github.com/karmadeepsinhjadeja" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/karmadeepsinhjadeja" },
   { label: "Mail", href: `mailto:${site.email}` },
 ];
